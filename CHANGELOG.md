@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.56.0
+* Add `PayPalAccountGateway.tokenizeApprovalToken` to tokenize PayPal approval tokens via GraphQL
+* Add `paypalEventId` to `PayPalBillingAgreementRetryNow`
+
 ## 3.55.1
 * Bump `central-publishing-maven-plugin` to `0.12.0` to fix Maven Central deploy failure
 

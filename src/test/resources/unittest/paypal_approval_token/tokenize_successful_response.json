@@ -1,0 +1,13 @@
+{
+  "data": {
+    "tokenizePayPalApprovalToken": {
+      "clientMutationId": "mutation-id-123",
+      "paymentMethod": {
+        "id": "tokenppat_abc123",
+        "legacyId": "legacy-abc123",
+        "usage": "SINGLE_USE",
+        "createdAt": "2026-10-20T18:00:00.000000Z"
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "errors": [
+    {
+      "message": "PayPal approval token is required",
+      "path": ["tokenizePayPalApprovalToken"],
+      "locations": [{"line": 2, "column": 3}],
+      "extensions": {
+        "errorType": "user_error",
+        "errorClass": "VALIDATION",
+        "legacyCode": "11031",
+        "inputPath": ["input", "paypalApprovalToken", "approvalToken"]
+      }
+    }
+  ]
+}

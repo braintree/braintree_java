@@ -642,6 +642,7 @@ public class WebhookTestingGateway {
         return node("paypal-billing-agreement-retry-now",
                 node("billing-agreement-id", "B-1234567890"),
                 node("invoice-number", "INV-2026-001"),
+                node("paypal-event-id", "WH-2WR32451HC0233532-67976317FL4543714"),
                 node("transaction-amount", "85.21"),
                 node("transaction-country", "US"),
                 node("transaction-currency", "USD"),

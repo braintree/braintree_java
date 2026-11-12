@@ -2,6 +2,8 @@ package com.braintreegateway.integrationtest;
 
 import com.braintreegateway.test.Nonce;
 import com.braintreegateway.*;
+import com.braintreegateway.graphql.inputs.TokenizePayPalApprovalTokenInput;
+import com.braintreegateway.graphql.types.TokenizePayPalApprovalTokenPayload;
 import com.braintreegateway.testhelpers.TestHelper;
 import com.braintreegateway.exceptions.NotFoundException;
 import java.util.Random;
@@ -240,5 +242,39 @@ public class PayPalAccountIT extends IntegrationTest {
             fail("Should throw NotFoundException");
         } catch (NotFoundException e) {
         }
+    }
+
+    @Test
+    public void canTokenizePayPalApprovalToken() {
+        TokenizePayPalApprovalTokenInput input = TokenizePayPalApprovalTokenInput.builder()
+            .approvalToken("BA-123456789")
+            .paypalMerchantId("MERCHANT123")
+            .clientMutationId("mutation-123")
+            .build();
+
+        Result<TokenizePayPalApprovalTokenPayload> result = gateway.paypalAccount().tokenizeApprovalToken(input);
+        assertTrue(result.isSuccess());
+        assertNotNull(result.getTarget());
+        assertNotNull(result.getTarget().getId());
+        assertNotNull(result.getTarget().getLegacyId());
+        assertEquals(result.getTarget().getLegacyId(), result.getTarget().getNonce());
+        assertEquals("SINGLE_USE", result.getTarget().getUsage());
+        assertEquals("mutation-123", result.getTarget().getClientMutationId());
+    }
+
+    @Test
+    public void tokenizePayPalApprovalTokenReturnsValidationErrorWhenApprovalTokenIsBlank() {
+        TokenizePayPalApprovalTokenInput input = TokenizePayPalApprovalTokenInput.builder()
+            .approvalToken("")
+            .paypalMerchantId("MERCHANT123")
+            .build();
+
+        Result<TokenizePayPalApprovalTokenPayload> result = gateway.paypalAccount().tokenizeApprovalToken(input);
+        assertFalse(result.isSuccess());
+        assertEquals(1, result.getErrors().getAllValidationErrors().size());
+        assertEquals(
+            ValidationErrorCode.PAYPAL_APPROVAL_TOKEN_REQUIRED,
+            result.getErrors().getAllValidationErrors().get(0).getCode()
+        );
     }
 }

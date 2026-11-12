@@ -13,6 +13,7 @@ public class AchMandate {
         acceptedAt = node.findDate("accepted-at");
     }
 
+    // TODO: Review removing in NEXT_MAJOR_VERSION
     public String getText() {
         return text;
     }

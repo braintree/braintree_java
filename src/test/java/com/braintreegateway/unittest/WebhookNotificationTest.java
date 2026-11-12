@@ -95,6 +95,45 @@ public class WebhookNotificationTest {
     }
 
     @Test
+    public void parsesPayPalEventIdFromPayPalBillingAgreementRetryNow() {
+        String subject =
+                "<paypal-billing-agreement-retry-now>" +
+                "<billing-agreement-id>B-1234567890</billing-agreement-id>" +
+                "<paypal-event-id>WH-2WR32451HC0233532-67976317FL4543714</paypal-event-id>" +
+                "</paypal-billing-agreement-retry-now>";
+
+        WebhookNotification notification = parseXml(subject, "paypal_billing_agreement_retry_now");
+
+        assertEquals("WH-2WR32451HC0233532-67976317FL4543714", notification.getPayPalBillingAgreementRetryNow().getPayPalEventId());
+    }
+
+    @Test
+    public void parsesPayPalBillingAgreementRetryNowWithoutPayPalEventId() {
+        String subject =
+                "<paypal-billing-agreement-retry-now>" +
+                "<billing-agreement-id>B-1234567890</billing-agreement-id>" +
+                "</paypal-billing-agreement-retry-now>";
+
+        WebhookNotification notification = parseXml(subject, "paypal_billing_agreement_retry_now");
+
+        assertEquals("B-1234567890", notification.getPayPalBillingAgreementRetryNow().getBillingAgreementId());
+        assertNull(notification.getPayPalBillingAgreementRetryNow().getPayPalEventId());
+    }
+
+    @Test
+    public void parsesNilPayPalEventIdFromPayPalBillingAgreementRetryNow() {
+        String subject =
+                "<paypal-billing-agreement-retry-now>" +
+                "<billing-agreement-id>B-1234567890</billing-agreement-id>" +
+                "<paypal-event-id nil=\"true\"/>" +
+                "</paypal-billing-agreement-retry-now>";
+
+        WebhookNotification notification = parseXml(subject, "paypal_billing_agreement_retry_now");
+
+        assertNull(notification.getPayPalBillingAgreementRetryNow().getPayPalEventId());
+    }
+
+    @Test
     public void parsesMerchantAccountFromSubject() {
         String subject =
                 "<merchant-account>" +

@@ -901,6 +901,7 @@ public class WebhookNotificationIT extends IntegrationTest {
 
         assertEquals("B-1234567890", retryNow.getBillingAgreementId());
         assertEquals("INV-2026-001", retryNow.getInvoiceNumber());
+        assertEquals("WH-2WR32451HC0233532-67976317FL4543714", retryNow.getPayPalEventId());
         assertEquals(new BigDecimal("85.21"), retryNow.getTransactionAmount());
         assertEquals("US", retryNow.getTransactionCountry());
         assertEquals("USD", retryNow.getTransactionCurrency());

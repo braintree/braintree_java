@@ -101,7 +101,7 @@ public class BankAccountInstantVerificationIT extends IntegrationTest {
             .withAmount(new java.math.BigDecimal("12.34"))
             .withUsBankAccountDetails(new ExpectedUsBankAccountDetails()
                 .withAchMandate(new ExpectedAchMandate()
-                    .withText("I authorize this transaction and future debits")
+                    .withText("REDACTED")
                     .withAcceptedAtNotNull())
                 .withAccountHolderName("Dan Schulman")
                 .withLast4("1234")
@@ -143,7 +143,7 @@ public class BankAccountInstantVerificationIT extends IntegrationTest {
                 .withVerificationMethod(UsBankAccountVerification.VerificationMethod.INSTANT_VERIFICATION_ACCOUNT_VALIDATION)
                 .withStatus(UsBankAccountVerification.Status.VERIFIED))
             .withAchMandate(new ExpectedAchMandate()
-                .withText("I authorize this transaction and future debits")
+                .withText("REDACTED")
                 .withAcceptedAtNotNull()));
 
         UsBankAccountVerification verification = usBankAccount.getVerifications().get(0);
@@ -166,7 +166,7 @@ public class BankAccountInstantVerificationIT extends IntegrationTest {
             .withUsBankAccountDetails(new ExpectedUsBankAccountDetails()
                 .withToken(usBankAccount.getToken())
                 .withAchMandate(new ExpectedAchMandate()
-                    .withText("I authorize this transaction and future debits")
+                    .withText("REDACTED")
                     .withAcceptedAtNotNull())
                 .withLast4("1234")
                 .withRoutingNumber("021000021")

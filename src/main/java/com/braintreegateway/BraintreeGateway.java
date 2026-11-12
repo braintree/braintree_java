@@ -204,7 +204,7 @@ public class BraintreeGateway {
     }
 
     public PayPalAccountGateway paypalAccount() {
-        return new PayPalAccountGateway(http, configuration);
+        return new PayPalAccountGateway(http, configuration, graphQLClient);
     }
 
     public PayPalPaymentResourceGateway paypalPaymentResource() {
