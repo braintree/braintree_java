@@ -902,6 +902,7 @@ public class WebhookNotificationIT extends IntegrationTest {
         assertEquals("B-1234567890", retryNow.getBillingAgreementId());
         assertEquals("INV-2026-001", retryNow.getInvoiceNumber());
         assertEquals("WH-2WR32451HC0233532-67976317FL4543714", retryNow.getPayPalEventId());
+        assertEquals("RETRY_NOW", retryNow.getStatus());
         assertEquals(new BigDecimal("85.21"), retryNow.getTransactionAmount());
         assertEquals("US", retryNow.getTransactionCountry());
         assertEquals("USD", retryNow.getTransactionCurrency());
@@ -909,6 +910,7 @@ public class WebhookNotificationIT extends IntegrationTest {
         SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'");
         dateFormat.setTimeZone(TimeZone.getTimeZone("UTC"));
         assertEquals("2026-09-04T21:28:37Z", dateFormat.format(retryNow.getTransactionTime().getTime()));
+        assertEquals("2026-09-05T03:31:42Z", dateFormat.format(retryNow.getNotificationTime().getTime()));
     }
 
     @Test

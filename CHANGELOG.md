@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.57.0
+* Add `notificationTime` and `status` to `PayPalBillingAgreementRetryNow`
+
 ## 3.56.0
 * Add `PayPalAccountGateway.tokenizeApprovalToken` to tokenize PayPal approval tokens via GraphQL
 * Add `paypalEventId` to `PayPalBillingAgreementRetryNow`

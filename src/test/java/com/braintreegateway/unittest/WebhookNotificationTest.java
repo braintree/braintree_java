@@ -9,10 +9,13 @@ import org.junit.jupiter.api.Test;
 import com.braintreegateway.Configuration;
 import com.braintreegateway.Environment;
 import com.braintreegateway.MerchantAccount;
+import com.braintreegateway.PayPalBillingAgreementRetryNow;
 import com.braintreegateway.WebhookNotification;
 import com.braintreegateway.WebhookNotificationGateway;
 import com.braintreegateway.WebhookTestingGateway;
 import com.braintreegateway.util.SimpleNodeWrapper;
+import java.util.Calendar;
+import java.util.TimeZone;
 
 public class WebhookNotificationTest {
     private final Configuration configuration = new Configuration(
@@ -131,6 +134,52 @@ public class WebhookNotificationTest {
         WebhookNotification notification = parseXml(subject, "paypal_billing_agreement_retry_now");
 
         assertNull(notification.getPayPalBillingAgreementRetryNow().getPayPalEventId());
+    }
+
+    @Test
+    public void parsesStatusAndNotificationTimeFromPayPalBillingAgreementRetryNow() {
+        String subject =
+                "<paypal-billing-agreement-retry-now>" +
+                "<billing-agreement-id>B-1234567890</billing-agreement-id>" +
+                "<notification-time>2026-11-11T12:52:38Z</notification-time>" +
+                "<status>RETRY_NOW</status>" +
+                "</paypal-billing-agreement-retry-now>";
+
+        PayPalBillingAgreementRetryNow retryNow = parseXml(subject, "paypal_billing_agreement_retry_now").getPayPalBillingAgreementRetryNow();
+
+        assertEquals("RETRY_NOW", retryNow.getStatus());
+        Calendar expected = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
+        expected.clear();
+        expected.set(2026, Calendar.NOVEMBER, 11, 12, 52, 38);
+        assertEquals(expected.getTimeInMillis(), retryNow.getNotificationTime().getTimeInMillis());
+    }
+
+    @Test
+    public void parsesPayPalBillingAgreementRetryNowWithoutStatusOrNotificationTime() {
+        String subject =
+                "<paypal-billing-agreement-retry-now>" +
+                "<billing-agreement-id>B-1234567890</billing-agreement-id>" +
+                "</paypal-billing-agreement-retry-now>";
+
+        PayPalBillingAgreementRetryNow retryNow = parseXml(subject, "paypal_billing_agreement_retry_now").getPayPalBillingAgreementRetryNow();
+
+        assertNull(retryNow.getStatus());
+        assertNull(retryNow.getNotificationTime());
+    }
+
+    @Test
+    public void parsesNilStatusAndNotificationTimeFromPayPalBillingAgreementRetryNow() {
+        String subject =
+                "<paypal-billing-agreement-retry-now>" +
+                "<billing-agreement-id>B-1234567890</billing-agreement-id>" +
+                "<notification-time nil=\"true\"/>" +
+                "<status nil=\"true\"/>" +
+                "</paypal-billing-agreement-retry-now>";
+
+        PayPalBillingAgreementRetryNow retryNow = parseXml(subject, "paypal_billing_agreement_retry_now").getPayPalBillingAgreementRetryNow();
+
+        assertNull(retryNow.getStatus());
+        assertNull(retryNow.getNotificationTime());
     }
 
     @Test
