@@ -225,6 +225,7 @@ public class Customer {
         paymentMethods.addAll(getMasterpassCards());
         paymentMethods.addAll(getSamsungPayCards());
         paymentMethods.addAll(getSepaDirectDebitAccounts());
+        paymentMethods.addAll(getUsBankAccounts());
         paymentMethods.addAll(getCustomActionsPaymentMethods());
         return Collections.unmodifiableList(paymentMethods);
     }

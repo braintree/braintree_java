@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+* Include saved US bank accounts in `Customer.getPaymentMethods()` and `Customer.getDefaultPaymentMethod()`
+
 ## 3.57.0
 * Add `notificationTime` and `status` to `PayPalBillingAgreementRetryNow`
 

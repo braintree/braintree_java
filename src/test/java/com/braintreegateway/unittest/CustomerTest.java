@@ -171,6 +171,26 @@ public class CustomerTest {
     }
 
     @Test
+    public void getPaymentMethodsIncludesSavedUsBankAccounts() {
+        SimpleNodeWrapper node = SimpleNodeWrapper.parse(
+                "<customer><id>cust-1</id>" +
+                "<credit-cards type=\"array\">" +
+                "<credit-card><token>cc-token</token></credit-card>" +
+                "</credit-cards>" +
+                "<us-bank-accounts type=\"array\">" +
+                "<us-bank-account><token>usbank-token</token>" +
+                "<default type=\"boolean\">true</default></us-bank-account>" +
+                "</us-bank-accounts>" +
+                "</customer>");
+
+        Customer customer = new Customer(node);
+
+        assertEquals(2, customer.getPaymentMethods().size());
+        assertTrue(customer.getPaymentMethods().contains(customer.getUsBankAccounts().get(0)));
+        assertEquals("usbank-token", customer.getDefaultPaymentMethod().getToken());
+    }
+
+    @Test
     public void getDefaultPaymentMethodReturnsNullWhenNoneIsDefault() {
         SimpleNodeWrapper node = SimpleNodeWrapper.parse(
                 "<customer><id>cust-1</id>" +
